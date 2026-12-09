@@ -5,10 +5,9 @@ Also runs LangSmith-compatible scoring.
 """
 from __future__ import annotations
 
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import SystemMessage, HumanMessage
 from src.state import AgentState
-from src.config import LLM_MODEL, ANTHROPIC_API_KEY, CONFIDENCE_THRESHOLD
+from src.config import get_llm, CONFIDENCE_THRESHOLD
 from src.evaluation.evaluators import evaluate_case_result
 import json
 
@@ -42,7 +41,7 @@ def _llm_evidence_check(state: AgentState) -> bool:
     if not any(evidence_texts):
         return state.get("escalation_required", False)
 
-    llm = ChatAnthropic(model=LLM_MODEL, api_key=ANTHROPIC_API_KEY, temperature=0)
+    llm = get_llm(temperature=0)
     system = SystemMessage(content=(
         "You are a quality checker for support resolutions. "
         "Determine if the resolution is grounded in the provided historical evidence. "

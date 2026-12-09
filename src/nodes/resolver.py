@@ -4,10 +4,9 @@ Generates the final grounded resolution or confirms escalation.
 """
 from __future__ import annotations
 
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import SystemMessage, HumanMessage
 from src.state import AgentState
-from src.config import LLM_MODEL, ANTHROPIC_API_KEY
+from src.config import get_llm
 from src.skills import load_skill
 
 
@@ -15,7 +14,7 @@ def resolver_node(state: AgentState) -> dict:
     if state.get("escalation_required"):
         return _build_escalation_output(state)
 
-    llm = ChatAnthropic(model=LLM_MODEL, api_key=ANTHROPIC_API_KEY, temperature=0)
+    llm = get_llm(temperature=0)
     skill_text = load_skill("customer_response")
 
     evidence_text = "\n".join(

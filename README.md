@@ -30,15 +30,23 @@ cd langchain-project
 cp .env.example .env
 ```
 
-Open `.env` and fill in your keys:
+Open `.env` and choose your LLM provider — **pick one, set its key**:
 
 ```env
-ANTHROPIC_API_KEY=sk-ant-...          # Required
-LANGCHAIN_API_KEY=ls__...             # Optional — LangSmith tracing
-LANGCHAIN_TRACING_V2=true             # Set to false to disable tracing
+# --- Choose provider: groq | anthropic | google ---
+LLM_PROVIDER=groq
+
+# Groq (FREE) — https://console.groq.com
+GROQ_API_KEY=gsk_...
+
+# Anthropic Claude — https://console.anthropic.com
+# ANTHROPIC_API_KEY=sk-ant-...
+
+# Google Gemini (FREE tier) — https://aistudio.google.com
+# GOOGLE_API_KEY=AIza...
 ```
 
-All other values have working defaults and can be left as-is.
+You only need the key for the provider you selected. Everything else has working defaults.
 
 ### Step 3 — Build the Docker image
 

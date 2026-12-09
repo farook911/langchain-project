@@ -6,17 +6,16 @@ The LLM decides which tools to call; this is NOT a fixed sequence.
 from __future__ import annotations
 
 import json
-from langchain_anthropic import ChatAnthropic
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from src.state import AgentState
-from src.config import LLM_MODEL, ANTHROPIC_API_KEY
+from src.config import get_llm
 from src.skills import load_skill, select_skill
 from src.tools import ALL_TOOLS
 from src.memory.short_term import build_context_summary, get_last_n_turns
 
 
 def investigator_node(state: AgentState) -> dict:
-    llm = ChatAnthropic(model=LLM_MODEL, api_key=ANTHROPIC_API_KEY, temperature=0)
+    llm = get_llm(temperature=0)
     llm_with_tools = llm.bind_tools(ALL_TOOLS)
 
     skill_name = select_skill(state.get("classification"), state.get("escalation_required", False))
